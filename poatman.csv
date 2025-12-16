@@ -1,0 +1,4 @@
+Key,Type,Initial Value,Current Value,Description
+base_url,default,http://localhost:3000,http://localhost:3000,Base URL for your running NestJS app
+wallet_id,default,001-user-a-wallet-id,001-user-a-wallet-id,A placeholder ID for the primary wallet
+other_wallet_id,default,002-user-b-wallet-id,002-user-b-wallet-id,A placeholder ID for the receiver wallet

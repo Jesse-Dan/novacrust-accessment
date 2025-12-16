@@ -1,0 +1,108 @@
+{
+  "info": {
+    "_postman_id": "b3f0c1d0-a1b2-4d3e-90f7-5f8e5d2c1f4e",
+    "name": "Novacrust Wallet Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Wallet (POST /wallets)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"currency\": \"USD\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wallets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "wallets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fund Wallet (POST /wallets/:id/fund)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 100.50,\n    \"reference\": \"fund_initial_deposit\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wallets/{{wallet_id}}/fund",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "wallets",
+            "{{wallet_id}}",
+            "fund"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transfer Funds (POST /wallets/transfer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"fromWalletId\": \"{{wallet_id}}\",\n    \"toWalletId\": \"{{other_wallet_id}}\",\n    \"amount\": 50,\n    \"reference\": \"transfer_to_friend\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wallets/transfer",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "wallets",
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Wallet Details (GET /wallets/:id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/wallets/{{wallet_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "wallets",
+            "{{wallet_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
